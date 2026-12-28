@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D BAJEE - Gaming Demo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b25;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#09143b;padding:18px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:2px solid #176cff;
+}
+.logo{font-size:27px;font-weight:bold;color:#55aaff}
+.logo span{color:#fff}
+.points{background:#142b62;padding:10px;border-radius:20px}
+.banner{
+ margin:15px;padding:25px 15px;
+ border-radius:15px;text-align:center;
+ background:linear-gradient(135deg,#073c9d,#09132d);
+ border:1px solid #287bff;
+}
+.banner h2{font-size:25px;color:#75baff}
+.banner p{color:#d5e6ff}
+h3{padding:0 16px;color:#7ebaff}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;padding:12px;
+}
+.game{
+ background:#101d49;border:1px solid #254e9c;
+ border-radius:13px;padding:22px 8px;
+ text-align:center;
+}
+.game .emoji{font-size:42px}
+.game h4{margin:10px 0}
+.game button{
+ background:#176cff;color:white;border:0;
+ padding:10px 18px;border-radius:20px;
+ font-weight:bold;
+}
+.game button:active{background:#0644a5}
+footer{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#09143b;display:flex;
+ justify-content:space-around;padding:13px 4px;
+ border-top:1px solid #2853a2;
+}
+footer a{color:#b8d8ff;text-decoration:none;font-size:13px}
+main{padding-bottom:75px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">D <span>BAJEE</span></div>
+ <div class="points">⭐ <span id="points">1000</span> Demo Points</div>
+</header>
+
+<main>
+ <section class="banner">
+  <h2>WELCOME TO D BAJEE</h2>
+  <p>তোমার বিনোদনের নতুন জগৎ!</p>
+  <p>🎮 Play Free Demo Games</p>
+ </section>
+
+ <h3>🔥 জনপ্রিয় গেম</h3>
+ <section class="games">
+  <div class="game">
+   <div class="emoji">🎯</div>
+   <h4>Lucky Target</h4>
+   <button onclick="play('Lucky Target')">Play Demo</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🧩</div>
+   <h4>Magic Puzzle</h4>
+   <button onclick="play('Magic Puzzle')">Play Demo</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🚀</div>
+   <h4>Space Runner</h4>
+   <button onclick="play('Space Runner')">Play Demo</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🧠</div>
+   <h4>Brain Quiz</h4>
+   <button onclick="play('Brain Quiz')">Play Demo</button>
+  </div>
+ </section>
+ <h3>⭐ আমাদের সম্পর্কে</h3>
+ <p style="padding:0 16px;color:#c5d7ff">
+ D BAJEE একটি ফ্রি বিনোদনমূলক ডেমো গেমিং ওয়েবসাইট।
+ এখানে শুধু কাল্পনিক ডেমো পয়েন্ট ব্যবহার করা হয়।
+ </p>
+</main>
+
+<footer>
+ <a href="#">🏠<br>Home</a>
+ <a href="#games">🎮<br>Games</a>
+ <a href="#about">ℹ️<br>About</a>
+ <a href="#">👤<br>Profile</a>
+</footer>
+
+<script>
+function play(name){
+ alert(name+" Demo Game শুরু হচ্ছে!");
+}
+</script>
+</body>
+</html>
