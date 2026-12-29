@@ -109,5 +109,26 @@ function play(name){
  alert(name+" Demo Game শুরু হচ্ছে!");
 }
 </script>
-</body>
+<div style="background:#142b62;padding:20px;margin:15px;border-radius:12px;text-align:center;color:white;">
+  <h2>⭐ My Points</h2>
+  <h1 id="points">0</h1>
+  <button onclick="earnPoints()">Play & Earn 10 Points</button>
+</div>
+
+<script>
+let points = Number(localStorage.getItem("dbajeePoints") || 0);
+
+function updatePoints(){
+ document.getElementById("points").innerText=points;
+}
+
+function earnPoints(){
+ points += 10;
+ localStorage.setItem("dbajeePoints",points);
+ updatePoints();
+ alert("Congratulations! 10 Points Added!");
+}
+
+updatePoints();
+</script></body>
 </html>
