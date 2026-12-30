@@ -54,13 +54,63 @@ footer a{color:#b8d8ff;text-decoration:none;font-size:13px}
 main{padding-bottom:75px}
 </style>
 </head>
-<body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDVSnHZzoK_qOslqpM4bKEjBKaMxNghBQo",
+  authDomain: "d-bajee.firebaseapp.com",
+  projectId: "d-bajee",
+  storageBucket: "d-bajee.firebasestorage.app",
+  messagingSenderId: "356679170721",
+  appId: "1:356679170721:web:fa4c17c2f8b13d15188ee0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.registerUser = async function() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("loginMessage").textContent = "অ্যাকাউন্ট তৈরি হয়েছে!";
+  } catch (error) {
+    document.getElementById("loginMessage").textContent = error.message;
+  }
+};
+
+window.loginUser = async function() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("loginMessage").textContent = "লগইন সফল হয়েছে!";
+  } catch (error) {
+    document.getElementById("loginMessage").textContent = error.message;
+  }
+};
+</script><body>
 <header>
  <div class="logo">D <span>BAJEE</span></div>
  <div class="points">⭐ <span id="points">1000</span> Demo Points</div>
 </header>
 
-<main>
+<section id="loginBox">
+  <h2>D BAJEE Login</h2>
+  <input id="email" type="email" placeholder="তোমার ইমেইল">
+  <input id="password" type="password" placeholder="পাসওয়ার্ড">
+  <button onclick="registerUser()">Register</button>
+  <button onclick="loginUser()">Login</button>
+  <p id="loginMessage"></p>
+</section><main>
  <section class="banner">
   <h2>WELCOME TO D BAJEE</h2>
   <p>তোমার বিনোদনের নতুন জগৎ!</p>
